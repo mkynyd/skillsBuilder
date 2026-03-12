@@ -1,0 +1,4 @@
+interface:
+  display_name: "GSAP ScrollTrigger"
+  short_description: "Responsive GSAP ScrollTrigger motion"
+  default_prompt: "Use $gsap-scroll-trigger to build a responsive GSAP ScrollTrigger web animation with mobile and desktop adaptations."

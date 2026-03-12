@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GSAP ScrollTrigger Starter</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero section" data-section>
+        <div class="hero-copy">
+          <p class="eyebrow" data-reveal>Responsive Scroll</p>
+          <h1 data-reveal>Build one motion story that survives desktop and mobile.</h1>
+          <p class="lede" data-reveal>
+            Use GSAP ScrollTrigger with capability-aware fallbacks instead of shipping the same heavy interaction to every device.
+          </p>
+        </div>
+        <div class="hero-card" data-parallax>
+          <div class="hero-card__media" data-parallax-media></div>
+        </div>
+      </section>
+
+      <section class="features section" data-section data-stagger>
+        <div class="section-heading">
+          <p class="eyebrow" data-reveal>Patterns</p>
+          <h2 data-reveal>Keep the hierarchy. Reduce the mechanics.</h2>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card" data-stagger-item>
+            <h3>Reveal</h3>
+            <p>Use short travel distances and clear readable starts.</p>
+          </article>
+          <article class="feature-card" data-stagger-item>
+            <h3>Pin</h3>
+            <p>Reserve pinning for screens that can support longer scroll scenes.</p>
+          </article>
+          <article class="feature-card" data-stagger-item>
+            <h3>Fallback</h3>
+            <p>Preserve section order and emphasis even when motion is reduced.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="story section" data-section>
+        <div class="story-stage">
+          <div class="story-stage__panel">
+            <p class="eyebrow">Pinned Narrative</p>
+            <h2>Desktop can hold the stage while the copy progresses.</h2>
+          </div>
+        </div>
+        <div class="story-copy">
+          <article class="story-step" data-reveal>
+            <h3>Start with structure</h3>
+            <p>Choose one role per section before building timelines.</p>
+          </article>
+          <article class="story-step" data-reveal>
+            <h3>Match capabilities</h3>
+            <p>Use width, pointer, hover, and reduced-motion queries together.</p>
+          </article>
+          <article class="story-step" data-reveal>
+            <h3>Refresh after layout shifts</h3>
+            <p>Images, fonts, and expanding content can all invalidate trigger math.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+    <script src="./main.js"></script>
+  </body>
+</html>

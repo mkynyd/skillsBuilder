@@ -1,0 +1,211 @@
+:root {
+  color-scheme: light;
+  --bg: #f5f1e8;
+  --surface: rgba(255, 255, 255, 0.72);
+  --surface-strong: rgba(255, 255, 255, 0.9);
+  --text: #1e1c18;
+  --muted: #5d544a;
+  --line: rgba(30, 28, 24, 0.12);
+  --accent: #b45f2d;
+  --shadow: 0 18px 50px rgba(36, 28, 16, 0.12);
+  --radius: 28px;
+  --container: min(1120px, calc(100vw - 2rem));
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Georgia", "Iowan Old Style", serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top, rgba(180, 95, 45, 0.14), transparent 28%),
+    linear-gradient(180deg, #f8f5ee 0%, var(--bg) 100%);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.page-shell {
+  overflow-x: clip;
+}
+
+.section {
+  width: var(--container);
+  margin: 0 auto;
+  padding: 6rem 0;
+}
+
+.hero {
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.hero-copy h1,
+.section-heading h2,
+.story-stage h2 {
+  font-size: clamp(2.6rem, 5vw, 5.8rem);
+  line-height: 0.95;
+  margin: 0 0 1rem;
+  letter-spacing: -0.04em;
+}
+
+.lede,
+.feature-card p,
+.story-step p {
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.78rem;
+  color: var(--accent);
+}
+
+.hero-card,
+.feature-card,
+.story-stage__panel,
+.story-step {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--shadow);
+}
+
+.hero-card {
+  min-height: 70svh;
+  padding: 1rem;
+}
+
+.hero-card__media {
+  height: 100%;
+  min-height: 32rem;
+  border-radius: calc(var(--radius) - 8px);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.15), transparent),
+    linear-gradient(180deg, #dca26d 0%, #b45f2d 42%, #422d26 100%);
+}
+
+.section-heading {
+  max-width: 48rem;
+  margin-bottom: 2rem;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.feature-card,
+.story-step {
+  padding: 1.4rem;
+}
+
+.feature-card h3,
+.story-step h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+.story {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.story-stage {
+  position: sticky;
+  top: 1rem;
+}
+
+.story-stage__panel {
+  min-height: 70svh;
+  display: grid;
+  align-content: end;
+  padding: 1.5rem;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.88)),
+    linear-gradient(135deg, rgba(180, 95, 45, 0.2), rgba(66, 45, 38, 0.06));
+}
+
+.story-copy {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (max-width: 1023px) {
+  .hero,
+  .story {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-card {
+    min-height: auto;
+  }
+
+  .hero-card__media,
+  .story-stage__panel {
+    min-height: 26rem;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --container: min(100vw - 1.25rem, 48rem);
+    --radius: 22px;
+  }
+
+  .section {
+    padding: 4rem 0;
+  }
+
+  .hero {
+    min-height: auto;
+    padding-top: 2rem;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-card__media,
+  .story-stage__panel {
+    min-height: 20rem;
+  }
+
+  .story-stage {
+    position: static;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
